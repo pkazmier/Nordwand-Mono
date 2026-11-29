@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordwand colour proof</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* VOICE work: a type designer's proof, quiet so the fonts under test carry it
+   IDEA the printed proof sheet a foundry pins up: control strings in ruled plates, A/B side by side
+   PICTURE the proof plates themselves, live in the real fonts at screen sizes
+   COLOUR white paper, ink #10131a; carmine marks the original, prussian the corrected build
+   TYPE Literata for the sheet; the specimens only in the fonts under test
+   LAYOUT laptop: title, control rail, plates with Original | Even columns; phone: columns stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--mute:light-dark(#5b606b,#9aa0ab);--rule:light-dark(#d9dbe0,#2a2f38);--panel:light-dark(#f4f5f7,#161a21);--orig:light-dark(#c1121f,#ff6b6b);--even:light-dark(#0b4f8a,#6cb0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+@font-face{font-family:NWOrig;src:url(fonts/main-regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:NWOrig;src:url(fonts/main-bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:NWOrig;src:url(fonts/main-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:NWEven;src:url(fonts/pr-regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:NWEven;src:url(fonts/pr-bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:NWEven;src:url(fonts/pr-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.lede{margin:0;max-width:92ch;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.key{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.o{color:var(--orig)}.e{color:var(--even)}
+.rail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--rule);padding:10px max(5vw,16px)}
+.rail .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp>span{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:40px;min-width:40px;padding:0 11px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.flip:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--even);outline-offset:2px}
+input[type=range]{width:120px;accent-color:var(--even)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:40px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--even)}
+.flip{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--even);background:transparent;color:var(--even);cursor:pointer}
+.plate{border-top:1px solid var(--rule);padding-top:18px;margin-top:26px}
+.plate:first-child{margin-top:0;border-top:0;padding-top:0}
+.plate h2{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:600}
+.plate p.n{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:75ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flipmode .cols{grid-template-columns:minmax(0,1fr)}
+.col h3{font:600 14px/1.3 Literata,Georgia,serif;margin:0 0 6px}
+.spec{border-radius:8px;padding:16px 18px;font-size:var(--size,14px);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;filter:blur(var(--blur,0px));font-weight:var(--wt,400);font-style:var(--st,normal);font-kerning:none;font-variant-ligatures:none}
+.paper-dark .spec{background:#16181d;color:#e6e6e6}
+.paper-light .spec{background:#ffffff;color:#121212;box-shadow:inset 0 0 0 1px var(--rule)}
+.f-orig{font-family:NWOrig,monospace}.f-even{font-family:NWEven,monospace}
+mark.c{background:none;color:inherit;text-decoration:underline 2px;text-underline-offset:4px;text-decoration-color:#e8a33d}
+.status{font-weight:600;font-size:15px}
+.foot{color:var(--mute);font-size:14px}
+.foot ul{margin:6px 0 0;padding-left:18px;max-width:80ch}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:200px}.rail{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="paper-dark">
+<header class="band">
+  <div class="wrap">
+    <h1>Nordwand colour proof</h1>
+    <p class="lede">The same text set in the <span class="key o"><i style="background:var(--orig)"></i>current Nordwand Mono</span> and <span class="key e"><i style="background:var(--even)"></i>the same font with the optical colour PR</span>, in your browser, at real screen sizes. Look for letters that stand out darker than their neighbours. <b>Flip</b> swaps the two in place, which shows small differences best; the blur slider is the squint test.</p>
+  </div>
+</header>
+<div class="rail" role="toolbar" aria-label="Proof settings">
+  <div class="wrap">
+    <div class="grp"><span id="l-size">Size</span><div class="seg" id="size" aria-labelledby="l-size"></div></div>
+    <div class="grp"><span id="l-style">Style</span><div class="seg" id="style" aria-labelledby="l-style"></div></div>
+    <div class="grp"><span id="l-paper">Paper</span><div class="seg" id="paper" aria-labelledby="l-paper"></div></div>
+    <div class="grp"><span id="l-view">View</span><div class="seg" id="view" aria-labelledby="l-view"></div></div>
+    <div class="grp"><label for="blur"><span style="color:var(--mute);font-size:14px">Squint</span></label><input type="range" id="blur" min="0" max="2.5" step="0.25" value="0"></div>
+    <label class="chk"><input type="checkbox" id="mark"> Underline changed letters</label>
+    <div class="grp" id="flipgrp" hidden><button class="flip" id="flip" type="button">Flip (F)</button><span class="status" id="status"></span></div>
+  </div>
+</div>
+<main class="band"><div class="wrap" id="plates"></div></main>
+<footer class="band foot"><div class="wrap">
+  <b style="color:var(--ink)">What the PR changes</b>
+  <ul>
+    <li>M, W, w, N: diagonals lighter than the stems; the stems themselves are untouched.</li>
+    <li>V, A, X, v, x and M's middle: smaller solid block where the strokes meet. Y and y keep theirs, as they were already light.</li>
+    <li>K, k, к, κ, ĸ: an ink trap where arm and leg meet the stem. Ж, ж: lighter diagonals and bar, joints a little further from the stem.</li>
+    <li>m: arches thin where they leave the stems. #: strokes at 0.82 of the letters', crossings further apart.</li>
+  </ul>
+  <p>Sizes are CSS pixels: on a high-density screen each is drawn with two or three times as many device pixels, so try your editor's actual size here.</p>
+</div></footer>
+<script>
+{
+const PLATES=[
+ {t:"Capital control strings",n:"Each test letter between H or O. In an even font no letter in a line reads darker than the H's.",x:"HHMHH  HHWHH  HHNHH  HHAHH\nHHVHH  HHKHH  HHXHH  HHYHH\nOOMOO  OOWOO  OONOO  OOKOO\nHMHWHNHAHVHKHXH"},
+ {t:"Lowercase control strings",n:"The same test with n and o.",x:"nnmnn  nnwnn  nnknn  nnvnn  nnxnn\noomoo  oowoo  ookoo  oovoo  ooxoo\nnmnwnknvnxnmmnwwnkkn"},
+ {t:"Words where the dark letters cluster",n:"Doubled and neighbouring problem letters are where uneven colour shows first.",x:"MINIMUM HAMMER MAXIMUM WALKWAY KNACK\nNAVY VAN AXEMAN KNOWN WAX MAMMAL\nmammoth awkward knack skywalk vexing\nwinnow swim knows commit mummy waxwork"},
+ {t:"Code",n:"Comments, identifiers and the number sign at editor sizes.",x:"# Make the max-width work with markdown\nimport numpy as np\n\nMAX_WINDOW = 64  # kernel width in px\n\ndef make_kernel(k: int, mask: np.ndarray) -> np.ndarray:\n    \"\"\"Normalise a k-by-k window, masked.\"\"\"\n    w = np.ones((k, k)) * mask\n    return w / max(w.sum(), 1e-9)\n\n## Known issues\n### Week 47: KV cache, wakeword model, NAV menu"},
+ {t:"Cyrillic and Greek",n:"Letters built the same way as K, M, N, X and A follow the same corrections.",x:"ННЖНН  ннжнн  ннкнн  НННИНН  ННХНН\nЖУРНАЛ МУЖЧИНА КАМИН ХИМИК\nжук кожа камин химик книжка можно\nΑΝΑΚΑΜΨΗ ΜΝΗΜΗ ΚΑΝΩΝ ΧΑΟΣ\nκάνω νέα κίνηση μάχη ακμή"},
+ {t:"Running text",n:"A paragraph shows the overall texture: it should read as an even grey.",x:"Pack my box with five dozen liquor jugs. The quick brown fox jumps over the lazy dog while a wizard's job is to vex chumps quickly in fog. Sphinx of black quartz, judge my vow: Kim's jukebox, max volume, woke the whole town. 0123456789 #!@$%&*(){}[]<>=+-~"}
+];
+const CH=new Set([..."MWwNKkmVAXvx#ЖжкκĸИиМмХхАΑΔΛΜΝΧνΚК№™ŃŇŅÑŊÁÀÂÄÃÅĀĂĄẀẂŴẄẁẃŵẅẍẌ"]);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={size:14,style:"regular",paper:"dark",view:"side",blur:0,mark:false,flipped:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("nwproof")||"{}"));st.flipped=false}catch(e){}
+const save=()=>{try{localStorage.setItem("nwproof",JSON.stringify(st))}catch(e){}};
+const OPTS={size:[11,12,13,14,16,20,28],style:["regular","bold","italic"],paper:["dark","light"],view:["side","flip"]};
+const NAMES={regular:"Regular",bold:"Bold",italic:"Italic",dark:"Dark",light:"Light",side:"Side by side",flip:"Flip"};
+const body=(x)=>st.mark?[...x].map(c=>CH.has(c)?'<mark class="c">'+esc(c)+'</mark>':esc(c)).join(""):esc(x);
+const plates=document.getElementById("plates");
+const render=()=>{
+  const flip=st.view==="flip";
+  const cols=flip?[st.flipped?["orig","main"]:["even","This PR"]]:[["orig","main"],["even","This PR"]];
+  plates.innerHTML=PLATES.map(p=>'<section class="plate"><h2>'+esc(p.t)+'</h2><p class="n">'+esc(p.n)+'</p><div class="cols">'+cols.map(([k,l])=>'<div class="col"><h3 class="'+(k==="orig"?"o":"e")+'">'+l+'</h3><div class="spec f-'+k+'">'+body(p.x)+'</div></div>').join("")+'</div></section>').join("");
+  const r=document.documentElement.style;
+  r.setProperty("--size",st.size+"px");r.setProperty("--blur",st.blur+"px");
+  r.setProperty("--wt",st.style==="bold"?700:400);r.setProperty("--st",st.style==="italic"?"italic":"normal");
+  document.body.className="paper-"+st.paper+(flip?" flipmode":"");
+  document.getElementById("flipgrp").hidden=!flip;
+  const s=document.getElementById("status");s.textContent=st.flipped?"Showing main":"Showing this PR";s.className="status "+(st.flipped?"o":"e");
+  for(const k of Object.keys(OPTS))for(const b of document.querySelectorAll("#"+k+" button"))b.setAttribute("aria-pressed",String(String(st[k])===b.dataset.v));
+};
+for(const [k,vals] of Object.entries(OPTS)){
+  const el=document.getElementById(k);
+  el.innerHTML=vals.map(v=>'<button type="button" data-v="'+v+'" aria-pressed="false">'+(k==="size"?v:NAMES[v])+'</button>').join("");
+  el.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st[k]=k==="size"?Number(b.dataset.v):b.dataset.v;save();render()});
+}
+const blur=document.getElementById("blur");blur.value=st.blur;
+blur.addEventListener("input",()=>{st.blur=Number(blur.value);save();render()});
+const mark=document.getElementById("mark");mark.checked=st.mark;
+mark.addEventListener("change",()=>{st.mark=mark.checked;save();render()});
+const doFlip=()=>{if(st.view!=="flip"){st.view="flip";save()}st.flipped=!st.flipped;render()};
+document.getElementById("flip").addEventListener("click",doFlip);
+document.addEventListener("keydown",ev=>{if((ev.key==="f"||ev.key==="F")&&!ev.metaKey&&!ev.ctrlKey&&!/INPUT|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();doFlip()}});
+render();
+}
+</script>
+</body>
+</html>
